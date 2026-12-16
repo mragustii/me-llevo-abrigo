@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me llevo abrigo? | Comparador del tiempo</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="assets/logo.png" alt="Maleta con un abrigo y un termómetro"
+             width="80" height="80">
+        <h1>¿Me llevo abrigo?</h1>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#comparar">Comparar</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="comparar">
+            <h2>Compara el tiempo</h2>
+            <p>Elige tu ciudad de origen y tu destino para comparar sus temperaturas.</p>
+
+            <form id="formulario-tiempo">
+                <p>
+                    <label for="origen">Ciudad de origen</label>
+                    <select id="origen" name="origen" required>
+                        <option value="">Elige una ciudad</option>
+                        <option value="barcelona">Barcelona</option>
+                        <option value="innsbruck">Innsbruck</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="destino">Ciudad de destino</label>
+                    <select id="destino" name="destino" required>
+                        <option value="">Elige una ciudad</option>
+                        <option value="barcelona">Barcelona</option>
+                        <option value="innsbruck">Innsbruck</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="umbral">¿Por debajo de qué temperatura te pondrías abrigo? (°C)</label>
+                    <input type="number" id="umbral" name="umbral"
+                           step="any" placeholder="Ej. 15" required>
+                </p>
+
+                <button type="submit">Comparar</button>
+            </form>
+        </section>
+
+        <section id="resultados">
+            <h2>Resultados</h2>
+
+            <table>
+                <caption>Comparación de temperaturas</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Ciudad</th>
+                        <th scope="col">Temperatura (°C)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Origen</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>Destino</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p id="aviso" role="status"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>¿Me llevo abrigo? · Made by Monica</p>
+    </footer>
+</body>
+</html>
