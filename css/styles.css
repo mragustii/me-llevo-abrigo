@@ -1,0 +1,260 @@
+/* 1. Variables del proyecto */
+:root {
+    --azul-noche: #18334a;
+    --azul-hielo: #dcecf5;
+    --terracota: #c65d3b;
+    --blanco-calido: #faf8f4;
+    --blanco: #fff;
+    --color-error: #a12626;
+
+    --fuente-titulos: Arial, sans-serif;
+    --fuente-texto: system-ui, sans-serif;
+
+    --espacio-pequeno: 0.5rem;
+    --espacio-medio: 1rem;
+    --espacio-grande: 1.5rem;
+    --radio: 0.75rem;
+    --sombra: 0 0.25rem 0.75rem rgb(24 51 74 / 10%);
+    --tamano-tactil: max(3rem, 48px);
+}
+
+/* 2. Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--espacio-grande);
+    min-height: 100vh;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--espacio-medio);
+    background-color: var(--blanco-calido);
+    color: var(--azul-noche);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1,
+h2 {
+    font-family: var(--fuente-titulos);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 3. Cabecera y menú */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-medio);
+}
+
+header img {
+    width: 4rem;
+}
+
+nav {
+    flex-basis: 100%;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-pequeno);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--espacio-pequeno) var(--espacio-medio);
+    border-radius: var(--radio);
+    color: var(--azul-noche);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: var(--azul-hielo);
+}
+
+body:not(:has(main section:target)) nav a[href="#comparar"],
+body:has(#comparar:target) nav a[href="#comparar"],
+body:has(#resultados:target) nav a[href="#resultados"] {
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+}
+
+/* 4. Distribución y paneles */
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-medio);
+    align-items: start;
+}
+
+main section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-medio);
+    min-width: 0;
+    padding: var(--espacio-medio);
+    border: 0.0625rem solid var(--azul-noche);
+    border-radius: var(--radio);
+    background-color: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+#resultados {
+    background-color: var(--azul-hielo);
+}
+
+/* 5. Formulario y estados de interacción */
+form,
+form p {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-pequeno);
+}
+
+form {
+    gap: var(--espacio-medio);
+}
+
+label {
+    font-weight: 600;
+}
+
+nav a,
+select,
+input,
+button {
+    min-width: var(--tamano-tactil);
+    min-height: var(--tamano-tactil);
+}
+
+select,
+input,
+button {
+    width: 100%;
+    padding: var(--espacio-pequeno) var(--espacio-medio);
+    border: 0.0625rem solid var(--azul-noche);
+    border-radius: var(--radio);
+    font: inherit;
+}
+
+select,
+input {
+    background-color: var(--blanco);
+    color: var(--azul-noche);
+}
+
+select:hover,
+input:hover {
+    background-color: var(--blanco-calido);
+}
+
+nav a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 0.1875rem solid var(--azul-noche);
+    outline-offset: 0.125rem;
+}
+
+select:user-invalid,
+input:user-invalid {
+    border: 0.125rem solid var(--color-error);
+}
+
+button {
+    background-color: var(--azul-noche);
+    color: var(--blanco);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--azul-hielo);
+    color: var(--azul-noche);
+}
+
+nav a:active,
+button:active {
+    transform: translateY(0.0625rem);
+}
+
+/* 6. Tabla y aviso */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--blanco);
+}
+
+caption {
+    padding-bottom: var(--espacio-pequeno);
+    font-weight: 600;
+    text-align: left;
+}
+
+th,
+td {
+    padding: var(--espacio-pequeno);
+    border: 0.0625rem solid var(--azul-noche);
+    text-align: left;
+}
+
+th {
+    background-color: var(--azul-hielo);
+}
+
+#aviso:not(:empty) {
+    padding: var(--espacio-medio);
+    border: 0.125rem solid var(--terracota);
+    border-radius: var(--radio);
+    background-color: var(--blanco-calido);
+}
+
+/* 7. Pie de página */
+footer {
+    padding-top: var(--espacio-medio);
+    border-top: 0.0625rem solid var(--azul-noche);
+    text-align: center;
+}
+
+/* 8. Adaptación a escritorio */
+@media (min-width: 48rem) {
+    main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main section {
+        padding: var(--espacio-grande);
+    }
+}
