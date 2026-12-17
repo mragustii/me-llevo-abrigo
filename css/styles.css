@@ -76,11 +76,16 @@ img {
 }
 
 /* 3. Cabecera y menú */
+
 header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--espacio-medio);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--blanco-calido);
 }
 
 header img {
@@ -140,6 +145,7 @@ main section {
     border-radius: var(--radio);
     background-color: var(--blanco);
     box-shadow: var(--sombra);
+     scroll-margin-top: 14rem;
 }
 
 #resultados {
