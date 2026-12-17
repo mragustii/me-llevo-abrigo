@@ -11,7 +11,8 @@ Compara la temperatura actual de tu ciudad de origen y de tu destino para decidi
 | **Objetivo** | Comparar la temperatura actual de dos ciudades y mostrar un aviso de abrigo si la temperatura del destino está por debajo del límite indicado por el usuario. |
 | **Público objetivo** | Personas que preparan una escapada o un desplazamiento y quieren saber qué temperatura hace en su destino para decidir qué ropa llevar. |
 | **Alcance** | Internacional, limitado a 15 ciudades europeas. La web compara la temperatura actual de dos ciudades de la lista y muestra los resultados en grados Celsius. |
-| **Logo del sitio** | <img src="assets/logo.svg" alt="Logo de ¿Me llevo abrigo?" width="60"> [Logo de ¿Me llevo abrigo?](assets/logo.svg)||   
+| **Logo del sitio** | <img src="assets/logo.svg" alt="Logo de ¿Me llevo abrigo?" width="60"> [Logo de ¿Me llevo abrigo?](assets/logo.svg)||
+| **Nombre del sitio** | ¿Me llevo abrigo? |
 | **Paleta de colores** | Azul noche `#18334A`, azul hielo `#DCECF5`, terracota `#C65D3B` y blanco cálido `#FAF8F4`. |
 | **Nombre y URL de la API externa** | [Open-Meteo · Weather Forecast API](https://open-meteo.com/en/docs). La web usa `https://api.open-meteo.com/v1/forecast` para consultar la temperatura actual. |
 | **Tipografía principal** | Arial para los títulos, con una alternativa genérica sans serif. El H1 se adapta entre `1.5rem` y `2.5rem` (24–40 px con la configuración habitual). Los H2 usan `1.5rem` (24 px). |
@@ -91,7 +92,7 @@ La cabecera usa `position: sticky`. Esto hace que se quede pegada a la parte sup
 
 ## Declaración transparente de IA
 
-He utilizado ChatGPT para generar ideas sobre la estructura y el diseño de la web. También lo he usado para resolver dudas de HTML, CSS y JavaScript, y para revisar la ortografía y la redacción del README.
+He utilizado ChatGPT para generar ideas sobre la estructura y el diseño de la web. También lo he usado para resolver dudas de HTML, CSS y JavaScript, y para revisar la ortografía del README.
 
 En algunas partes más difíciles, por ejemplo, me ayudó a gestionar los errores de la consulta a Open-Meteo, a hacer que el buscador encuentre «París» aunque se escriba «paris» sin tilde y a mostrar las sugerencias debajo del campo de destino.
 
