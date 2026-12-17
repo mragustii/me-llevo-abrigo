@@ -8,7 +8,12 @@ const celdasOrigen = document.querySelectorAll("#resultados tbody tr:first-child
 const celdasDestino = document.querySelectorAll("#resultados tbody tr:last-child td");
 const botonComparar = formulario.querySelector("button[type='submit']");
 
-// Cada ciudad tiene dos números: [latitud, longitud].
+const sugerenciasDestino = document.querySelector("#sugerencias-destino");
+const opcionesDestino = Array.from(campoOrigen.options).slice(1);
+const botonPlegar = document.querySelector("#boton-plegar");
+const botonModo = document.querySelector("#boton-modo");
+
+// Coordenadas de las ciudades: [latitud, longitud].
 const ciudades = {
     amsterdam: [52.37, 4.89],
     barcelona: [41.39, 2.17],
@@ -27,6 +32,57 @@ const ciudades = {
     viena: [48.21, 16.37]
 };
 
+// Buscar destinos sin distinguir mayúsculas ni tildes.
+function normalizarTexto(texto) {
+    return texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function buscarCiudadDestino(texto) {
+    const nombre = normalizarTexto(texto);
+
+    return opcionesDestino.find(function (opcion) {
+        return normalizarTexto(opcion.textContent) === nombre;
+    });
+}
+
+function actualizarSugerencias() {
+    const busqueda = normalizarTexto(campoDestino.value);
+
+    campoDestino.setCustomValidity("");
+    sugerenciasDestino.replaceChildren();
+    sugerenciasDestino.hidden = true;
+
+    if (busqueda === "" || buscarCiudadDestino(campoDestino.value)) {
+        return;
+    }
+
+    const coincidencias = opcionesDestino.filter(function (opcion) {
+        return normalizarTexto(opcion.textContent).includes(busqueda);
+    });
+
+    coincidencias.forEach(function (opcion) {
+        const fila = document.createElement("li");
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+        boton.textContent = opcion.textContent.trim();
+
+        boton.addEventListener("click", function () {
+            campoDestino.value = boton.textContent;
+            actualizarSugerencias();
+            campoDestino.focus();
+        });
+
+        fila.append(boton);
+        sugerenciasDestino.append(fila);
+    });
+
+    sugerenciasDestino.hidden = coincidencias.length === 0;
+}
+
+campoDestino.addEventListener("input", actualizarSugerencias);
+
+// Consultar la temperatura actual de una ciudad.
 async function obtenerTemperatura(ciudad) {
     const [latitud, longitud] = ciudades[ciudad];
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitud}&longitude=${longitud}&current=temperature_2m`;
@@ -47,18 +103,28 @@ async function obtenerTemperatura(ciudad) {
     return temperatura;
 }
 
+// Comparar las temperaturas y mostrar el aviso de abrigo.
 formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
     const origen = campoOrigen.value;
-    const destino = campoDestino.value;
+    const ciudadDestino = buscarCiudadDestino(campoDestino.value);
+
+    if (!ciudadDestino) {
+        campoDestino.setCustomValidity("Elige una ciudad de la lista.");
+        campoDestino.reportValidity();
+        return;
+    }
+
+    const destino = ciudadDestino.value;
     const umbral = campoUmbral.valueAsNumber;
+    const nombreOrigen = campoOrigen.selectedOptions[0].textContent.trim();
+    const nombreDestino = ciudadDestino.textContent.trim();
 
-    const nombreOrigen = campoOrigen.selectedOptions[0].textContent;
-    const nombreDestino = campoDestino.selectedOptions[0].textContent;
-
+    sugerenciasDestino.hidden = true;
     aviso.textContent = "Consultando el tiempo…";
     botonComparar.disabled = true;
+
     celdasOrigen[0].textContent = "Origen";
     celdasOrigen[1].textContent = "—";
     celdasDestino[0].textContent = "Destino";
@@ -83,4 +149,22 @@ formulario.addEventListener("submit", async function (evento) {
     } finally {
         botonComparar.disabled = false;
     }
+});
+
+// Ocultar o mostrar el formulario.
+botonPlegar.addEventListener("click", function () {
+    formulario.hidden = !formulario.hidden;
+    botonPlegar.setAttribute("aria-expanded", String(!formulario.hidden));
+
+    if (formulario.hidden) {
+        botonPlegar.textContent = "Mostrar formulario";
+    } else {
+        botonPlegar.textContent = "Ocultar formulario";
+    }
+});
+
+// Alternar entre la vista clara y la oscura.
+botonModo.addEventListener("click", function () {
+    const modoOscuroActivo = document.body.classList.toggle("modo-oscuro");
+    botonModo.setAttribute("aria-pressed", String(modoOscuroActivo));
 });

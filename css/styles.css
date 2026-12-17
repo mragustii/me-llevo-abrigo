@@ -18,6 +18,17 @@
     --tamano-tactil: max(3rem, 48px);
 }
 
+/* Paleta que se aplica al activar el modo oscuro */
+body.modo-oscuro {
+    color-scheme: dark;
+    --blanco-calido: #121b24;
+    --blanco: #202d39;
+    --azul-noche: #e7f2fa;
+    --azul-hielo: #304557;
+    --terracota: #f0a187;
+    --color-error: #ff9a9a;
+}
+
 /* 2. Estilos generales */
 * {
     box-sizing: border-box;
@@ -137,7 +148,8 @@ main section {
 
 /* 5. Formulario y estados de interacción */
 form,
-form p {
+form p,
+.buscador-destino {
     display: flex;
     flex-direction: column;
     gap: var(--espacio-pequeno);
@@ -145,6 +157,11 @@ form p {
 
 form {
     gap: var(--espacio-medio);
+}
+
+/* Formular​io plegado */
+#formulario-tiempo[hidden] {
+    display: none;
 }
 
 label {
@@ -200,14 +217,67 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     background-color: var(--azul-hielo);
     color: var(--azul-noche);
 }
 
 nav a:active,
-button:active {
+button:active:not(:disabled) {
     transform: translateY(0.0625rem);
+}
+
+/* Botones para plegar el formulario y cambiar el modo de color */
+#boton-plegar,
+#boton-modo {
+    width: auto;
+    background-color: var(--blanco);
+    color: var(--azul-noche);
+    font-weight: 600;
+}
+
+#boton-plegar {
+    align-self: flex-start;
+}
+
+#boton-plegar:hover,
+#boton-modo:hover,
+#boton-modo[aria-pressed="true"] {
+    background-color: var(--azul-hielo);
+}
+
+/* Sugerencias que aparecen debajo del campo Ciudad de destino */
+#sugerencias-destino {
+    max-height: 15rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--espacio-pequeno);
+    list-style: none;
+    border: 0.0625rem solid var(--azul-noche);
+    border-radius: var(--radio);
+    background-color: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+#sugerencias-destino[hidden] {
+    display: none;
+}
+
+#sugerencias-destino li + li {
+    margin-top: var(--espacio-pequeno);
+}
+
+#sugerencias-destino button {
+    border-color: transparent;
+    background-color: var(--blanco);
+    color: var(--azul-noche);
+    font-weight: 400;
+    text-align: left;
+}
+
+#sugerencias-destino button:hover,
+#sugerencias-destino button:focus-visible {
+    background-color: var(--azul-hielo);
 }
 
 /* 6. Tabla y aviso */
