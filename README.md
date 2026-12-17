@@ -61,7 +61,7 @@ El formulario y los resultados se apilan en una columna.
 
 ### Búsqueda de destinos
 
-Al escribir «par» en el campo Ciudad de destino, aparece París como sugerencia.
+Al escribir «p» en el campo Ciudad de destino, aparece París como sugerencia.
 
 ![París aparece como sugerencia debajo del campo de destino](assets/captura-filtro.png)
 
@@ -93,5 +93,5 @@ La cabecera usa `position: sticky`. Esto hace que se quede pegada a la parte sup
 
 He utilizado ChatGPT para generar ideas sobre la estructura y el diseño de la web. También lo he usado para resolver dudas de HTML, CSS y JavaScript, y para revisar la ortografía y la redacción del README.
 
-En algunas partes más difíciles, he usado ChatGPT para generar, entender y revisar fragmentos de código. Por ejemplo, me ayudó a gestionar los errores de la consulta a Open-Meteo, a hacer que el buscador encuentre «París» aunque se escriba «paris» sin tilde y a mostrar las sugerencias debajo del campo de destino.
+En algunas partes más difíciles, por ejemplo, me ayudó a gestionar los errores de la consulta a Open-Meteo, a hacer que el buscador encuentre «París» aunque se escriba «paris» sin tilde y a mostrar las sugerencias debajo del campo de destino.
 
